@@ -1,0 +1,27 @@
+# Music Pulse
+
+A native macOS menu bar switch that applies a 16 Hz volume pulse to audio playing through the current default output. Requires macOS 14.2 or later.
+
+- Click the waveform to turn the pulse on or off. The filled circle means the effect is active.
+- Right-click, Control-click, or Option-click for the strength slider and Quit. Reopening the running app also opens those controls.
+- Strength starts at 12% and is saved between launches. It sets the amount that each pulse dips below the original level. Both ears receive the same pulse. The app starts off at each launch.
+
+The first enable requests system audio recording permission. Allow Music Pulse and play a song. Until a signal arrives, the menu says “Waiting for music” and audio plays directly. If it stays there while music is playing, use **Audio Settings…** in the controls to check access. Processing happens in memory.
+
+## Build
+
+With the Xcode command line tools and a macOS SDK that includes Core Audio process taps:
+
+```sh
+make
+make test
+open "build/Music Pulse.app"
+```
+
+The default build is locally signed. A signing identity can be supplied with `SIGN_IDENTITY` when building a fresh copy.
+
+## Audio path
+
+A device-scoped tap follows each output stream. The taps share a private aggregate device with the real output, which provides the playback clock. While waiting for permission or music, the callback writes silence and the direct path stays live. The filled waveform appears once the callback has written processed audio to the output. Once music arrives, the app excludes its own Core Audio process and switches to muted-when-tapped playback. Hardware inputs on duplex devices are disabled for the callback. Off and Quit release the audio graph.
+
+The renderer applies one sinusoidal gain to all channels and smooths depth changes. The route follows default-output and sample-rate changes, and is released on sleep. The app leaves the system default output under the user's control.
