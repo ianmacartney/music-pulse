@@ -10,6 +10,14 @@ A native macOS menu bar switch that applies a 16 Hz volume pulse to audio playin
 
 The first enable requests system audio recording permission. Allow Music Pulse and play a song. Until a signal arrives, the menu says “Waiting for music” and audio plays directly. If it stays there while music is playing, use **Audio Settings…** in the controls to check access. Processing happens in memory.
 
+## Why 16 Hz?
+
+In a sustained-attention experiment, 82 adults listened to versions of the same music with volume pulses at 8, 16, or 32 Hz, or with no added pulse. Listeners who reported more ADHD symptoms tended to perform better over time in the 16 Hz condition. A separate experiment comparing pulse depths found no statistically significant advantage for any depth. The lead author worked for Brain.fm, which produced the study music. [Woods et al., *Communications Biology* (2024), Experiment 4](https://doi.org/10.1038/s42003-024-07026-3)
+
+That finding is why Music Pulse uses 16 Hz and leaves strength up to the listener. The researchers synchronized the pulses to two 120 BPM tracks. Music Pulse applies a fixed pulse to whatever is playing. Whether that helps with everyday work or improves clinical ADHD symptoms remains an open question.
+
+There’s also a reason to try music you already like. In a separate study, people reported less mind-wandering during a simple attention task when listening to their preferred music than when working in silence. That study looked at music choice without testing an added pulse. [Kiss & Linnell, *Psychological Research* (2021)](https://doi.org/10.1007/s00426-020-01400-6)
+
 ## Build
 
 With the Xcode command line tools and a macOS SDK that includes Core Audio process taps:
