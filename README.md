@@ -2,6 +2,8 @@
 
 A native macOS menu bar switch that applies a 16 Hz volume pulse to audio playing through the current default output. Requires macOS 14.2 or later.
 
+<img src="./screenshot.png" width="302" alt="Music Pulse enabled in the macOS menu bar with the 16 Hz pulse set to 25% strength.">
+
 - Click the waveform to turn the pulse on or off. The filled circle means the effect is active.
 - Right-click, Control-click, or Option-click for the strength slider and Quit. Reopening the running app also opens those controls.
 - Strength starts at 12% and is saved between launches. It sets the amount that each pulse dips below the original level. Both ears receive the same pulse. The app starts off at each launch.
